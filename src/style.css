@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ===== Global Styles ===== */
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #f8fafc;
+  color: #334155;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+/* ===== Glassmorphism Navbar ===== */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Smooth Dropdown Transitions ===== */
+.dropdown-menu {
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  transform: translateY(10px);
+}
+.group:hover .dropdown-menu {
+  transform: translateY(0);
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ===== WhatsApp Button Pulse ===== */
+.wa-float-btn {
+  animation: pulse-wa 2s infinite;
+}
+@keyframes pulse-wa {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* ===== Falling Healthcare Particles ===== */
+@keyframes fall {
+  0% { transform: translateY(-20vh) rotate(0deg) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(120vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+@keyframes fall-reverse {
+  0% { transform: translateY(-20vh) rotate(0deg) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(120vh) rotate(-360deg) scale(0.9); opacity: 0; }
+}
+@keyframes fall-sway {
+  0% { transform: translateY(-20vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateY(50vh) translateX(50px) rotate(180deg); }
+  90% { opacity: 1; }
+  100% { transform: translateY(120vh) translateX(-50px) rotate(360deg); opacity: 0; }
+}
+.animate-fall-1 { animation: fall 15s linear infinite; }
+.animate-fall-2 { animation: fall-reverse 18s linear infinite; animation-delay: 2s; }
+.animate-fall-3 { animation: fall-sway 22s ease-in-out infinite; animation-delay: 1s; }
+.animate-fall-4 { animation: fall 20s linear infinite; animation-delay: 4s; }
+.animate-fall-5 { animation: fall-reverse 25s ease-in-out infinite; animation-delay: 6s; }
+
+/* ===== Float & Levitate ===== */
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 5%) scale(1.05); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-5%, -5%) scale(1.1); }
+}
+.animate-float-slow { animation: float1 15s ease-in-out infinite; }
+.animate-float-medium { animation: float2 20s ease-in-out infinite; }
+
+@keyframes levitate {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.animate-levitate { animation: levitate 6s ease-in-out infinite; }
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+.animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes sweep {
+  0% { transform: translateY(-100%); }
+  50%, 100% { transform: translateY(100%); }
+}
+
+@keyframes spin-slow {
+  0% { transform: rotate(0deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(1.05); }
+}
+@keyframes spin-slow-reverse {
+  0% { transform: rotate(0deg) scale(1.1); }
+  100% { transform: rotate(-360deg) scale(1.1); }
+}
+
+.perspective-1000 { perspective: 1000px; }
